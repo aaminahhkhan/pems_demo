@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script src="../mock-api.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>PEMS ACADEMY — Teacher Portal</title>
   <!-- Teacher PWA Support -->
-  <link rel="manifest" href="/static/manifest-teacher.json">
-  <link rel="icon" type="image/png" href="/static/favicon.png">
-  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+  <link rel="manifest" href="../static/manifest-teacher.json">
+  <link rel="icon" type="image/png" href="../static/favicon.png">
+  <link rel="apple-touch-icon" href="../static/apple-touch-icon.png">
   <meta name="theme-color" content="#4f5470">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,7 +18,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="/static/pems-theme.css">
+  <link rel="stylesheet" href="../static/pems-theme.css">
   <style>
     body { background-color: #0f172a; font-family: system-ui, -apple-system, sans-serif; }
     .mobile-frame { max-width: 520px; min-height: 100vh; margin: 0 auto; background-color: #f8fafc; }
@@ -36,7 +37,7 @@
     <!-- TOP HEADER -->
     <header class="bg-white border-b border-slate-200 px-5 py-3 sticky top-0 z-20 flex justify-between items-center shadow-sm" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
       <div class="flex items-center space-x-2.5">
-        <img src="/static/icon-192.png" alt="PEMS Academy" class="w-9 h-9 rounded-xl border border-[#e6decb] shadow-sm bg-[#f8f1e1]">
+        <img src="../static/icon-192.png" alt="PEMS Academy" class="w-9 h-9 rounded-xl border border-[#e6decb] shadow-sm bg-[#f8f1e1]">
         <div>
           <h1 class="text-sm font-black text-slate-900 tracking-tight">PEMS ACADEMY</h1>
           <p class="text-[10px] text-slate-400 font-semibold uppercase">Teacher Multi-Hall Portal</p>
@@ -48,12 +49,12 @@
           <i class="fa-solid fa-bell text-sm"></i>
           <span id="teacher-notif-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow">0</span>
         </button>
-        {% if user_role == 'admin' %}
-        <a href="/" class="text-xs text-blue-600 font-bold hover:underline flex items-center space-x-1">
+        
+        <a href="../index.html" class="text-xs text-blue-600 font-bold hover:underline flex items-center space-x-1">
           <i class="fa-solid fa-laptop text-[10px]"></i> <span>Admin</span>
         </a>
-        {% endif %}
-        <a href="/logout" title="Sign Out" class="text-xs text-slate-500 hover:text-rose-600 font-bold flex items-center space-x-1">
+        
+        <a href="../index.html" title="Sign Out" class="text-xs text-slate-500 hover:text-rose-600 font-bold flex items-center space-x-1">
           <i class="fa-solid fa-right-from-bracket text-[10px]"></i> <span>Logout</span>
         </a>
       </div>
@@ -62,7 +63,7 @@
     <!-- INSTALL TEACHER APP BANNER (Auto-shows in browser, hides once installed) -->
     <div id="teacher-install-banner" class="hidden mx-4 mt-3 bg-emerald-600 text-white rounded-2xl p-3 shadow-md flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <img src="/static/icon-192.png" alt="PEMS" class="w-9 h-9 rounded-xl bg-[#f8f1e1] shrink-0 shadow-sm">
+        <img src="../static/icon-192.png" alt="PEMS" class="w-9 h-9 rounded-xl bg-[#f8f1e1] shrink-0 shadow-sm">
         <div class="min-w-0">
           <p class="text-xs font-extrabold leading-tight">Install PEMS Teacher App</p>
           <p class="text-[11px] text-emerald-100 leading-snug">Quick 1-tap access from your phone home screen.</p>
@@ -105,10 +106,10 @@
       <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm space-y-2.5">
         <div class="flex justify-between items-center gap-2">
           <div class="flex items-center gap-2 min-w-0">
-            <input type="hidden" id="teacher-name-input" value="{{ teacher_name or 'Teacher' }}">
+            <input type="hidden" id="teacher-name-input" value="Khadija (Demo)">
             <span class="inline-flex items-center gap-1 text-xs font-extrabold text-slate-800 truncate">
               <i class="fa-solid fa-user-check text-emerald-600"></i>
-              <span>{{ teacher_name or 'Teacher' }}</span>
+              <span>Khadija (Demo)</span>
             </span>
           </div>
           <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 shrink-0">
@@ -413,14 +414,6 @@
       }
     }
 
-    function buildPickupWhatsAppUrl(phoneRaw) {
-      const first = String(phoneRaw || "").split(/[,;/]+/).map(x => x.trim()).find(Boolean) || "";
-      const digits = first.replace(/[^0-9]/g, "");
-      if (!digits) return "";
-      const wa = digits.startsWith("00") ? digits.slice(2) : (digits.startsWith("0") ? "92" + digits.slice(1) : digits);
-      return `https://wa.me/${wa}?text=${encodeURIComponent("Lene ajain")}`;
-    }
-
     function clearTeacherSearch() {
       const input = document.getElementById("teacher-att-search");
       input.value = "";
@@ -449,14 +442,14 @@
         const isPresent = s.status === 'PRESENT';
         const isLeave = s.status === 'LEAVE';
         const isAbsent = s.status === 'ABSENT';
-        const pickupUrl = isPresent ? buildPickupWhatsAppUrl(s.guardian_phone) : "";
+        const pickupAvailable = isPresent && Boolean(s.guardian_phone);
         return `
           <div class="p-3 bg-white border border-slate-200 rounded-xl shadow-sm flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs font-bold text-slate-900 truncate">${s.name}</p>
               <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
                 <p class="text-[10px] text-slate-500">${s.class_level} • <span class="text-indigo-600 font-bold">${s.hall_name || 'Hall 1'}</span></p>
-                ${pickupUrl ? `<a href="${pickupUrl}" target="_blank" rel="noopener" title="Send 'Lene ajain' on WhatsApp" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold transition"><i class="fa-brands fa-whatsapp"></i><span>Lene ajain</span></a>` : ''}
+                ${pickupAvailable ? `<button type="button" disabled title="WhatsApp is disabled in this demo" aria-label="WhatsApp unavailable in demo" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold transition opacity-60 cursor-not-allowed"><i class="fa-brands fa-whatsapp"></i><span>Lene ajain</span></button>` : ''}
               </div>
               ${s.marked_by ? `<p class="text-[9px] text-slate-400 italic mt-0.5">Marked by: ${s.marked_by}</p>` : ''}
             </div>
@@ -701,7 +694,7 @@
 
     // --- TEACHER PWA INSTALL ---
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
+      Promise.resolve().catch(() => {});
     }
     let teacherDeferredInstall = null;
     (function initTeacherPwaInstall() {

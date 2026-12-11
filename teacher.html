@@ -414,14 +414,6 @@
       }
     }
 
-    function buildPickupWhatsAppUrl(phoneRaw) {
-      const first = String(phoneRaw || "").split(/[,;/]+/).map(x => x.trim()).find(Boolean) || "";
-      const digits = first.replace(/[^0-9]/g, "");
-      if (!digits) return "";
-      const wa = digits.startsWith("00") ? digits.slice(2) : (digits.startsWith("0") ? "92" + digits.slice(1) : digits);
-      return `https://wa.me/${wa}?text=${encodeURIComponent("Lene ajain")}`;
-    }
-
     function clearTeacherSearch() {
       const input = document.getElementById("teacher-att-search");
       input.value = "";
@@ -450,14 +442,14 @@
         const isPresent = s.status === 'PRESENT';
         const isLeave = s.status === 'LEAVE';
         const isAbsent = s.status === 'ABSENT';
-        const pickupUrl = isPresent ? buildPickupWhatsAppUrl(s.guardian_phone) : "";
+        const pickupAvailable = isPresent && Boolean(s.guardian_phone);
         return `
           <div class="p-3 bg-white border border-slate-200 rounded-xl shadow-sm flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs font-bold text-slate-900 truncate">${s.name}</p>
               <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
                 <p class="text-[10px] text-slate-500">${s.class_level} • <span class="text-indigo-600 font-bold">${s.hall_name || 'Hall 1'}</span></p>
-                ${pickupUrl ? `<a href="${pickupUrl}" target="_blank" rel="noopener" title="Send 'Lene ajain' on WhatsApp" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold transition"><i class="fa-brands fa-whatsapp"></i><span>Lene ajain</span></a>` : ''}
+                ${pickupAvailable ? `<button type="button" disabled title="WhatsApp is disabled in this demo" aria-label="WhatsApp unavailable in demo" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold transition opacity-60 cursor-not-allowed"><i class="fa-brands fa-whatsapp"></i><span>Lene ajain</span></button>` : ''}
               </div>
               ${s.marked_by ? `<p class="text-[9px] text-slate-400 italic mt-0.5">Marked by: ${s.marked_by}</p>` : ''}
             </div>

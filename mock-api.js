@@ -9,7 +9,7 @@
     {
       id: "demo-fam-1",
       guardian_name: "Tariq Mehmood",
-      guardian_phone: "03001112233",
+      guardian_phone: "DEMO-01",
       address: "Street 4, Model Town",
       custom_monthly_fee: 5500,
       custom_due_day: 5,
@@ -27,7 +27,7 @@
     {
       id: "demo-fam-2",
       guardian_name: "Imran Siddiqui",
-      guardian_phone: "03214445566",
+      guardian_phone: "DEMO-02",
       address: "Block B, Johar Town",
       custom_monthly_fee: 3500,
       custom_due_day: 5,
@@ -44,7 +44,7 @@
     {
       id: "demo-fam-3",
       guardian_name: "Kamran Qureshi",
-      guardian_phone: "03337778899",
+      guardian_phone: "DEMO-03",
       address: "Phase 2, Gulberg",
       custom_monthly_fee: 6000,
       custom_due_day: 5,
@@ -62,7 +62,7 @@
     {
       id: "demo-fam-4",
       guardian_name: "Nadia Farooq",
-      guardian_phone: "03459990011",
+      guardian_phone: "DEMO-04",
       address: "Lane 9, Garden Town",
       custom_monthly_fee: 3000,
       custom_due_day: 10,
@@ -79,7 +79,7 @@
     {
       id: "demo-fam-5",
       guardian_name: "Salman Raza",
-      guardian_phone: "03126667788",
+      guardian_phone: "DEMO-05",
       address: "House 14, Satellite Town",
       custom_monthly_fee: 4500,
       custom_due_day: 5,
@@ -128,9 +128,9 @@
     id: 1,
     online_extra_fee: 200,
     jazzcash_title: "PEMS ACADEMY DEMO",
-    jazzcash_number: "03000000000",
+    jazzcash_number: "Hidden in demo",
     easypaisa_title: "PEMS ACADEMY DEMO",
-    easypaisa_number: "03450000000",
+    easypaisa_number: "Hidden in demo",
   };
 
   let TEACHER_REMINDER_CFG = { enabled: true, time: "16:35" };
