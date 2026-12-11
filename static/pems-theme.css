@@ -20,6 +20,12 @@
   --pems-text: #2e3244;
 }
 
+html,
+body {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background-color: var(--pems-cream) !important;
   color: var(--pems-text);
@@ -32,6 +38,17 @@ body:has(.mobile-frame) {
 
 .mobile-frame {
   background-color: var(--pems-cream) !important;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (max-width: 640px) {
+  [role="dialog"] > div {
+    max-height: calc(100dvh - env(safe-area-inset-top) - 1rem);
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
 }
 
 /* Warm ivory surfaces & soft sand borders */
@@ -117,10 +134,29 @@ textarea {
   color: #e4e1f0 !important;
 }
 
-/* Active tabs & nav highlights */
+/* Active tabs & sidebar nav highlights */
+.tab-btn {
+  border-radius: 0.75rem;
+  border-bottom: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tab-btn:hover {
+  background-color: var(--pems-oat);
+  color: var(--pems-ink-deep);
+}
+
 .tab-btn.active {
-  border-bottom-color: var(--pems-ink) !important;
+  background-color: var(--pems-lavender-soft) !important;
   color: var(--pems-ink-deep) !important;
+  font-weight: 800 !important;
+  box-shadow: inset 3px 0 0 var(--pems-ink);
+}
+
+.settings-nav-btn.active {
+  background-color: var(--pems-lavender-soft) !important;
+  color: var(--pems-ink-deep) !important;
+  font-weight: 800 !important;
 }
 
 .mob-nav-btn.active {

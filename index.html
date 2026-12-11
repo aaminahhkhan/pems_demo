@@ -3,13 +3,14 @@
 <head>
   <script src="./mock-api.js"></script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>PEMS ACADEMY — Management Dashboard</title>
   <!-- Admin PWA Support -->
   <link rel="manifest" href="./static/manifest-admin.json">
   <link rel="icon" type="image/png" href="./static/favicon.png">
   <link rel="apple-touch-icon" href="./static/apple-touch-icon.png">
   <meta name="theme-color" content="#4f5470">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="PEMS Admin">
@@ -20,74 +21,100 @@
   <link rel="stylesheet" href="./static/pems-theme.css">
   <style>
     body { background-color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
-    .tab-btn.active { border-bottom: 3px solid #2563eb; color: #1d4ed8; font-weight: 600; }
     .mob-nav-btn.active { color: #2563eb; font-weight: 800; }
     .mob-nav-btn.active i { transform: scale(1.1); }
   </style>
 </head>
 <body class="text-slate-800">
 
-  <!-- TOP APP BAR (Clean & Minimal) -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 flex justify-between items-center h-13 py-2 gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
+  <!-- MOBILE TOP BAR (Compact, hidden on desktop where Left Sidebar takes over) -->
+  <header class="md:hidden bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm" style="padding-top: env(safe-area-inset-top);">
+    <div class="px-3 flex justify-between items-center py-2 gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <img src="./static/icon-192.png" alt="PEMS Academy" class="w-8 h-8 shrink-0 rounded-xl border border-[#e6decb] shadow-sm bg-[#f8f1e1]">
+        <h1 class="text-sm font-extrabold text-slate-900 tracking-tight whitespace-nowrap truncate">PEMS ACADEMY</h1>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <a href="./parent.html" target="_blank" title="Parent Portal" class="p-1.5 bg-indigo-50 text-indigo-700 rounded-lg border border-indigo-200"><i class="fa-solid fa-mobile-screen text-xs"></i></a>
+        <a href="./teacher.html" target="_blank" title="Teacher Portal" class="p-1.5 bg-emerald-50 text-emerald-700 rounded-lg border border-emerald-200"><i class="fa-solid fa-chalkboard-user text-xs"></i></a>
+        <a href="./index.html" title="Sign Out" class="p-1.5 bg-slate-100 text-slate-600 rounded-lg border border-slate-200"><i class="fa-solid fa-right-from-bracket text-xs"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- APP SHELL: MODERN LEFT SIDEBAR (DESKTOP) + CLEAN WORKSPACE -->
+  <div class="md:flex min-h-screen">
+
+    <!-- DESKTOP LEFT SIDEBAR -->
+    <aside class="hidden md:flex flex-col w-60 shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen z-20">
+      <!-- Brand Header -->
+      <div class="p-4 border-b border-slate-100 flex items-center gap-2.5">
         <img src="./static/icon-192.png" alt="PEMS Academy" class="w-9 h-9 shrink-0 rounded-xl border border-[#e6decb] shadow-sm bg-[#f8f1e1]">
-        <div class="flex items-center gap-3 min-w-0">
-          <h1 class="text-base font-extrabold text-slate-900 tracking-tight whitespace-nowrap">PEMS ACADEMY</h1>
-          <!-- Minimal inline stats pill (Desktop) -->
-          <div class="hidden lg:flex items-center gap-2 text-[11px] font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-full px-3 py-1 whitespace-nowrap">
-            <span><b class="text-slate-900" id="stat-students">0</b> Students</span>
-            <span class="text-slate-300">·</span>
-            <span><b class="text-slate-900" id="stat-families">0</b> Families</span>
-            <span class="text-slate-300">·</span>
-            <span class="text-emerald-700 font-bold" id="stat-present">0 Present</span>
-            <span class="text-rose-500" id="stat-absent">(0 Absent)</span>
+        <div class="min-w-0">
+          <h1 class="text-sm font-black text-slate-900 tracking-tight leading-tight">PEMS ACADEMY</h1>
+          <p class="text-[10px] font-semibold text-slate-500 truncate">Management Dashboard</p>
+        </div>
+      </div>
+
+      <!-- Compact Live KPI Mini-Grid -->
+      <div class="px-3 pt-3 pb-2">
+        <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+          <div class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="text-slate-400 font-semibold block">Students</span>
+            <b class="text-sm text-slate-900" id="stat-students">0</b>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-xl bg-slate-50 border border-slate-200/80">
+            <span class="text-slate-400 font-semibold block">Families</span>
+            <b class="text-sm text-slate-900" id="stat-families">0</b>
+          </div>
+          <div class="col-span-2 px-2.5 py-1.5 rounded-xl bg-emerald-50/60 border border-emerald-200/70 flex items-center justify-between">
+            <span class="text-emerald-800 font-bold" id="stat-present">0 Present</span>
+            <span class="text-rose-600 font-bold" id="stat-absent">(0 Absent)</span>
             <span id="stat-defaulters" class="hidden">0 Overdue</span>
           </div>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <a href="./parent.html" target="_blank" title="Parent Portal" class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold rounded-lg border border-indigo-200 transition flex items-center gap-1.5">
-          <i class="fa-solid fa-mobile-screen"></i> <span class="hidden sm:inline">Parent</span>
-        </a>
-        <a href="./teacher.html" target="_blank" title="Teacher Portal" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold rounded-lg border border-emerald-200 transition flex items-center gap-1.5">
-          <i class="fa-solid fa-chalkboard-user"></i> <span class="hidden sm:inline">Teacher</span>
-        </a>
-        <a href="./index.html" title="Sign Out" class="px-2.5 py-1.5 bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-bold rounded-lg border border-slate-200 transition flex items-center gap-1">
-          <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Logout</span>
+      <!-- Grouped Vertical Navigation -->
+      <nav class="flex-1 overflow-y-auto px-3 py-2 space-y-4 text-xs font-semibold text-slate-600">
+        <div class="space-y-0.5">
+          <p class="px-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Daily</p>
+          <button onclick="switchTab('attendance')" id="tab-btn-attendance" class="tab-btn active w-full py-2 px-2.5 flex items-center gap-2.5"><i class="fa-solid fa-clipboard-user w-4 text-center"></i> <span>Attendance</span></button>
+          <button onclick="switchTab('quizzes')" id="tab-btn-quizzes" class="tab-btn w-full py-2 px-2.5 flex items-center gap-2.5"><i class="fa-solid fa-file-pen w-4 text-center"></i> <span>Quizzes</span></button>
+        </div>
+
+        <div class="space-y-0.5">
+          <p class="px-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Directory</p>
+          <button onclick="switchTab('families')" id="tab-btn-families" class="tab-btn w-full py-2 px-2.5 flex items-center gap-2.5"><i class="fa-solid fa-people-roof w-4 text-center"></i> <span>Families</span></button>
+          <button onclick="switchTab('halls')" id="tab-btn-halls" class="tab-btn w-full py-2 px-2.5 flex items-center gap-2.5"><i class="fa-solid fa-building-columns w-4 text-center"></i> <span>Halls</span></button>
+        </div>
+
+        <div class="space-y-0.5">
+          <p class="px-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Academy</p>
+          <button onclick="switchTab('fees')" id="tab-btn-fees" class="tab-btn w-full py-2 px-2.5 flex items-center gap-2.5"><i class="fa-solid fa-receipt w-4 text-center"></i> <span>Fees</span></button>
+          <button onclick="switchTab('announcements')" id="tab-btn-announcements" class="tab-btn w-full py-2 px-2.5 flex items-center gap-2.5"><i class="fa-solid fa-bullhorn w-4 text-center"></i> <span>Notices</span></button>
+          <button onclick="switchTab('settings')" id="tab-btn-settings" class="tab-btn w-full py-2 px-2.5 flex items-center gap-2.5"><i class="fa-solid fa-gear w-4 text-center"></i> <span>Settings</span></button>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer: Quick Portal Switcher & Logout -->
+      <div class="p-3 border-t border-slate-100 space-y-1.5">
+        <div class="grid grid-cols-2 gap-1.5">
+          <a href="./parent.html" target="_blank" class="py-1.5 px-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold rounded-lg border border-indigo-200 text-center transition">
+            <i class="fa-solid fa-mobile-screen mr-1"></i>Parent
+          </a>
+          <a href="./teacher.html" target="_blank" class="py-1.5 px-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold rounded-lg border border-emerald-200 text-center transition">
+            <i class="fa-solid fa-chalkboard-user mr-1"></i>Teacher
+          </a>
+        </div>
+        <a href="./index.html" class="w-full py-1.5 px-2.5 bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-[11px] font-bold rounded-lg flex items-center justify-center gap-1.5 transition">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
         </a>
       </div>
-    </div>
-
-    <!-- DESKTOP NAVIGATION TABS (Single clean line, no wrapping or scrollbar) -->
-    <nav class="hidden md:flex max-w-7xl mx-auto px-6 items-center gap-1 lg:gap-2 text-xs font-semibold border-t border-slate-100 overflow-x-auto">
-      <button onclick="switchTab('attendance')" id="tab-btn-attendance" class="tab-btn active py-2.5 px-2.5 text-slate-600 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-clipboard-user"></i> <span>Attendance</span>
-      </button>
-      <button onclick="switchTab('halls')" id="tab-btn-halls" class="tab-btn py-2.5 px-2.5 text-slate-600 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-building-columns"></i> <span>Halls</span>
-      </button>
-      <button onclick="switchTab('families')" id="tab-btn-families" class="tab-btn py-2.5 px-2.5 text-slate-600 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-people-roof"></i> <span>Families</span>
-      </button>
-      <button onclick="switchTab('fees')" id="tab-btn-fees" class="tab-btn py-2.5 px-2.5 text-slate-600 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-receipt"></i> <span>Fees</span>
-      </button>
-      <button onclick="switchTab('announcements')" id="tab-btn-announcements" class="tab-btn py-2.5 px-2.5 text-slate-600 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-bullhorn"></i> <span>Notices</span>
-      </button>
-      <button onclick="switchTab('quizzes')" id="tab-btn-quizzes" class="tab-btn py-2.5 px-2.5 text-slate-600 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-file-pen"></i> <span>Quizzes</span>
-      </button>
-      <button onclick="switchTab('settings')" id="tab-btn-settings" class="tab-btn py-2.5 px-2.5 text-slate-600 hover:text-blue-600 transition flex items-center gap-1.5 whitespace-nowrap">
-        <i class="fa-solid fa-gear"></i> <span>Settings</span>
-      </button>
-    </nav>
-  </header>
+    </aside>
 
   <!-- MAIN CONTENT CONTAINER -->
-  <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 md:pb-8">
+  <main class="flex-1 min-w-0 max-w-6xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6 pb-24 md:pb-8">
 
     <!-- ==================== TAB 1: HALL ATTENDANCE ==================== -->
     <section id="tab-attendance" class="tab-content space-y-2.5 sm:space-y-4">
@@ -723,6 +750,7 @@
     </section>
 
   </main>
+  </div><!-- /app-shell -->
 
   <!-- MODAL: NEW FAMILY ADMISSION -->
   <div id="modal-new-family" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">

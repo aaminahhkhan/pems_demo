@@ -2,13 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>PEMS ACADEMY — Teacher Portal</title>
   <!-- Teacher PWA Support -->
   <link rel="manifest" href="/static/manifest-teacher.json">
   <link rel="icon" type="image/png" href="/static/favicon.png">
   <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
   <meta name="theme-color" content="#4f5470">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="PEMS Teacher">
@@ -33,7 +34,7 @@
   <div class="mobile-frame shadow-2xl relative flex flex-col min-h-screen">
 
     <!-- TOP HEADER -->
-    <header class="bg-white border-b border-slate-200 px-5 py-3 sticky top-0 z-20 flex justify-between items-center shadow-sm">
+    <header class="bg-white border-b border-slate-200 px-5 py-3 sticky top-0 z-20 flex justify-between items-center shadow-sm" style="padding-top: max(0.75rem, env(safe-area-inset-top));">
       <div class="flex items-center space-x-2.5">
         <img src="/static/icon-192.png" alt="PEMS Academy" class="w-9 h-9 rounded-xl border border-[#e6decb] shadow-sm bg-[#f8f1e1]">
         <div>
@@ -89,11 +90,11 @@
     </div>
 
     <!-- NAVIGATION TABS -->
-    <div class="flex border-b border-slate-200 bg-white px-4 text-xs font-semibold">
-      <button onclick="switchTeacherTab('attendance')" id="tab-btn-att" class="t-tab active py-3 px-3 transition flex items-center space-x-1.5">
+    <div class="flex overflow-x-auto border-b border-slate-200 bg-white px-4 text-xs font-semibold">
+      <button onclick="switchTeacherTab('attendance')" id="tab-btn-att" class="t-tab active shrink-0 py-3 px-3 transition flex items-center space-x-1.5">
         <i class="fa-solid fa-clipboard-user"></i> <span>Hall Attendance (Live)</span>
       </button>
-      <button onclick="switchTeacherTab('quizzes')" id="tab-btn-quiz" class="t-tab py-3 px-3 text-slate-500 hover:text-slate-800 transition flex items-center space-x-1.5">
+      <button onclick="switchTeacherTab('quizzes')" id="tab-btn-quiz" class="t-tab shrink-0 py-3 px-3 text-slate-500 hover:text-slate-800 transition flex items-center space-x-1.5">
         <i class="fa-solid fa-file-pen"></i> <span>Quizzes & Marks</span>
       </button>
     </div>
@@ -122,6 +123,14 @@
             <option value="Hall 2">🏛️ Hall 2</option>
             <option value="ALL">🏛️ Both Halls</option>
           </select>
+        </div>
+
+        <!-- Quick Student / Family Search with Clear (×) -->
+        <div class="relative">
+          <input type="text" id="teacher-att-search" oninput="renderTeacherAttendanceList(teacherAttendanceData)" aria-label="Search students" placeholder="Search student, family, or class..." class="w-full border border-slate-200 rounded-lg pl-3 pr-8 py-1.5 text-xs outline-none focus:ring-2 focus:ring-emerald-500">
+          <button type="button" id="teacher-att-search-clear" onclick="clearTeacherSearch()" title="Clear search" aria-label="Clear search" class="hidden absolute inset-y-0 right-0 px-2.5 text-slate-400 hover:text-slate-700 flex items-center">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
         </div>
 
         <div class="flex justify-between items-center text-xs pt-0.5">
@@ -327,14 +336,14 @@
       if (tab === 'attendance') {
         document.getElementById("section-attendance").classList.remove("hidden");
         document.getElementById("section-quizzes").classList.add("hidden");
-        document.getElementById("tab-btn-att").className = "t-tab active py-3 px-3 transition flex items-center space-x-1.5";
-        document.getElementById("tab-btn-quiz").className = "t-tab py-3 px-3 text-slate-500 hover:text-slate-800 transition flex items-center space-x-1.5";
+        document.getElementById("tab-btn-att").className = "t-tab active shrink-0 py-3 px-3 transition flex items-center space-x-1.5";
+        document.getElementById("tab-btn-quiz").className = "t-tab shrink-0 py-3 px-3 text-slate-500 hover:text-slate-800 transition flex items-center space-x-1.5";
         loadTeacherAttendance();
       } else {
         document.getElementById("section-attendance").classList.add("hidden");
         document.getElementById("section-quizzes").classList.remove("hidden");
-        document.getElementById("tab-btn-quiz").className = "t-tab active py-3 px-3 transition flex items-center space-x-1.5";
-        document.getElementById("tab-btn-att").className = "t-tab py-3 px-3 text-slate-500 hover:text-slate-800 transition flex items-center space-x-1.5";
+        document.getElementById("tab-btn-quiz").className = "t-tab active shrink-0 py-3 px-3 transition flex items-center space-x-1.5";
+        document.getElementById("tab-btn-att").className = "t-tab shrink-0 py-3 px-3 text-slate-500 hover:text-slate-800 transition flex items-center space-x-1.5";
         loadRecentQuizzes();
       }
     }
@@ -412,14 +421,31 @@
       return `https://wa.me/${wa}?text=${encodeURIComponent("Lene ajain")}`;
     }
 
+    function clearTeacherSearch() {
+      const input = document.getElementById("teacher-att-search");
+      input.value = "";
+      input.focus();
+      renderTeacherAttendanceList(teacherAttendanceData);
+    }
+
     function renderTeacherAttendanceList(list) {
+      const query = document.getElementById("teacher-att-search").value.trim().toLowerCase();
+      document.getElementById("teacher-att-search-clear").classList.toggle("hidden", !query);
+      const matches = list.filter(student =>
+        [student.name, student.guardian_name, student.class_level].join(" ").toLowerCase().includes(query)
+      );
       const listEl = document.getElementById("teacher-attendance-list");
       if (list.length === 0) {
         listEl.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">No students assigned to this hall.</p>`;
         return;
       }
 
-      listEl.innerHTML = list.map(s => {
+      if (!matches.length) {
+        listEl.innerHTML = '<p class="text-xs text-slate-500 py-6 text-center">No students match your search.</p>';
+        return;
+      }
+
+      listEl.innerHTML = matches.map(s => {
         const isPresent = s.status === 'PRESENT';
         const isLeave = s.status === 'LEAVE';
         const isAbsent = s.status === 'ABSENT';
